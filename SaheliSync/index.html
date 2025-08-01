@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaheliSync - AI-Powered Roommate Matching</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css"> <!-- Corrected CSS link -->
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="avatar-container">
+                    <div class="sound-wave"></div>
+                    <div class="sound-wave"></div>
+                    <div class="sound-wave"></div>
+                    <div class="avatar">👭</div>
+                </div>
+                <h1>Welcome to SaheliSync 👭</h1>
+                <p>AI-powered roommate matcher that listens, understands, and finds your perfect match</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="startVoiceChat()">
+                        🎙 Talk to Saheli
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToChat()">
+                        💬 Chat with Saheli
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Interface Section -->
+    <section class="chat-section" id="chat-section">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>Chat with Saheli</h2>
+                    <p>Your AI roommate matching assistant</p>
+                </div>
+
+                <div class="mode-toggles">
+                    <button class="toggle-btn active" onclick="setMode('voice-chat')" id="voice-chat-btn">
+                        🎙 Voice ↔ Chat
+                    </button>
+                    <button class="toggle-btn" onclick="setMode('voice-voice')" id="voice-voice-btn">
+                        🗣 Voice ↔ Voice
+                    </button>
+                    <button class="toggle-btn" onclick="setMode('chat-chat')" id="chat-chat-btn">
+                        💬 Chat ↔ Chat
+                    </button>
+                </div>
+
+                <div class="status-indicator hidden" id="status-indicator"></div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message saheli">
+                        <div class="message-bubble">
+                            Hi there! I'm Saheli, your AI roommate matching assistant. I'm here to help you find the perfect roommate. What's your name? 😊
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+                    <button class="mic-btn" id="mic-btn" onclick="toggleVoiceRecording()">🎤</button>
+                    <button class="send-btn" onclick="sendMessage()">📩</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-container" id="results-container">
+                <!-- Results will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script src="index.js"></script> <!-- Corrected JS link -->
+</body>
+</html>
